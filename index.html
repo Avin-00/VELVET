@@ -1,0 +1,3047 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VELVET — Premium Dating</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg0: #050505;
+    --bg1: #0F0A12;
+    --bg2: rgba(20,12,24,0.78);
+    --crimson: #FF1744;
+    --pink: #FF2E88;
+    --purple: #7C3AED;
+    --magenta: #D946EF;
+    --glow-red: #FF4D6D;
+    --text1: #FFFFFF;
+    --text2: #B8B8C7;
+    --border: rgba(255,255,255,0.08);
+    --font-display: 'Cormorant Garamond', serif;
+    --font-sans: 'Syne', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg0);
+    color: var(--text1);
+    font-family: var(--font-body);
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* ---- PARTICLES ---- */
+  #particles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .particle {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    animation: floatParticle linear infinite;
+    opacity: 0;
+  }
+  @keyframes floatParticle {
+    0%   { transform: translateY(100vh) scale(0); opacity: 0; }
+    10%  { opacity: 1; }
+    90%  { opacity: 0.4; }
+    100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+  }
+
+  /* ---- NAV ---- */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 1.25rem 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(5,5,5,0.7);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    transition: all 0.3s ease;
+  }
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 1.9rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    background: linear-gradient(135deg, #fff 0%, var(--pink) 50%, var(--magenta) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+    align-items: center;
+  }
+  .nav-links a {
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text2);
+    text-decoration: none;
+    transition: color 0.25s;
+    cursor: pointer;
+  }
+  .nav-links a:hover { color: var(--text1); }
+  .nav-cta {
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.65rem 1.8rem;
+    background: linear-gradient(135deg, var(--crimson), var(--pink));
+    border: none;
+    border-radius: 50px;
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 20px rgba(255,46,136,0.3);
+  }
+  .nav-cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 35px rgba(255,46,136,0.55);
+  }
+
+  /* ---- PAGE SECTIONS (as views) ---- */
+  .page { display: none; min-height: 100vh; }
+  .page.active { display: block; }
+
+  /* ==================== LANDING PAGE ==================== */
+  #page-landing { position: relative; }
+
+  /* Hero */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 6rem 2rem 4rem;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+  .hero-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    animation: orbPulse 8s ease-in-out infinite;
+  }
+  .hero-orb-1 {
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(217,70,239,0.18) 0%, transparent 70%);
+    top: -100px; left: -100px;
+  }
+  .hero-orb-2 {
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(255,46,136,0.15) 0%, transparent 70%);
+    bottom: 0; right: -80px;
+    animation-delay: -4s;
+  }
+  .hero-orb-3 {
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(124,58,237,0.12) 0%, transparent 70%);
+    top: 40%; left: 40%;
+    animation-delay: -2s;
+  }
+  @keyframes orbPulse {
+    0%, 100% { transform: scale(1); opacity: 0.8; }
+    50% { transform: scale(1.15); opacity: 1; }
+  }
+  .hero-content { position: relative; z-index: 1; max-width: 900px; }
+  .hero-tagline {
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--pink);
+    margin-bottom: 1.5rem;
+    animation: fadeInUp 0.8s ease both;
+  }
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(4rem, 10vw, 8rem);
+    font-weight: 300;
+    line-height: 0.95;
+    margin-bottom: 1.5rem;
+    animation: fadeInUp 0.8s 0.15s ease both;
+  }
+  .hero-title em {
+    font-style: italic;
+    background: linear-gradient(135deg, var(--pink), var(--magenta), var(--purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero-sub {
+    font-family: var(--font-body);
+    font-size: 1.1rem;
+    font-weight: 300;
+    color: var(--text2);
+    line-height: 1.8;
+    max-width: 600px;
+    margin: 0 auto 3rem;
+    animation: fadeInUp 0.8s 0.3s ease both;
+  }
+  .hero-actions {
+    display: flex;
+    gap: 1.2rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    animation: fadeInUp 0.8s 0.45s ease both;
+  }
+  .btn-primary {
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 1rem 2.5rem;
+    background: linear-gradient(135deg, var(--crimson), var(--pink), var(--magenta));
+    background-size: 200% 200%;
+    animation: gradientShift 4s ease infinite;
+    border: none;
+    border-radius: 50px;
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 30px rgba(255,46,136,0.35);
+  }
+  .btn-primary:hover {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 0 50px rgba(255,46,136,0.55);
+  }
+  @keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+  .btn-outline {
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 1rem 2.5rem;
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 50px;
+    color: var(--text1);
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  .btn-outline:hover {
+    border-color: var(--pink);
+    color: var(--pink);
+    box-shadow: 0 0 20px rgba(255,46,136,0.2);
+    transform: translateY(-2px);
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Scrolling stats bar */
+  .stats-bar {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    gap: 4rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 5rem;
+    padding-top: 3rem;
+    border-top: 1px solid var(--border);
+    animation: fadeInUp 0.8s 0.6s ease both;
+  }
+  .stat-item { text-align: center; }
+  .stat-number {
+    font-family: var(--font-display);
+    font-size: 2.8rem;
+    font-weight: 600;
+    background: linear-gradient(135deg, var(--text1), var(--pink));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .stat-label {
+    font-family: var(--font-sans);
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text2);
+    margin-top: 0.3rem;
+  }
+
+  /* Features Section */
+  .section {
+    position: relative;
+    padding: 7rem 3rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .section-label {
+    font-family: var(--font-sans);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--pink);
+    margin-bottom: 1rem;
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 300;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+  }
+  .section-title em {
+    font-style: italic;
+    color: var(--magenta);
+  }
+  .section-sub {
+    font-size: 1rem;
+    color: var(--text2);
+    line-height: 1.8;
+    max-width: 520px;
+    margin-bottom: 4rem;
+  }
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+  .feature-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 2.5rem 2rem;
+    backdrop-filter: blur(20px);
+    transition: all 0.4s ease;
+    cursor: default;
+    position: relative;
+    overflow: hidden;
+  }
+  .feature-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, transparent, rgba(255,46,136,0.04));
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  .feature-card:hover {
+    border-color: rgba(255,46,136,0.3);
+    transform: translateY(-6px);
+    box-shadow: 0 20px 60px rgba(255,46,136,0.12);
+  }
+  .feature-card:hover::before { opacity: 1; }
+  .feature-icon {
+    font-size: 2rem;
+    margin-bottom: 1.2rem;
+    display: block;
+  }
+  .feature-title {
+    font-family: var(--font-sans);
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin-bottom: 0.7rem;
+  }
+  .feature-desc {
+    font-size: 0.9rem;
+    color: var(--text2);
+    line-height: 1.7;
+  }
+
+  /* Profiles showcase */
+  .profiles-showcase {
+    position: relative;
+    padding: 7rem 3rem;
+    overflow: hidden;
+  }
+  .profiles-bg-line {
+    position: absolute;
+    top: 50%; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--pink), var(--magenta), transparent);
+    opacity: 0.3;
+  }
+  .profiles-row {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 4rem;
+  }
+  .profile-preview {
+    position: relative;
+    width: 200px;
+    height: 280px;
+    border-radius: 20px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    flex-shrink: 0;
+  }
+  .profile-preview:nth-child(even) { margin-top: 2rem; }
+  .profile-preview-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    background: linear-gradient(135deg, #1a0a2e, #2d0a1e);
+  }
+  .profile-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4rem;
+    background: linear-gradient(135deg, var(--bg1), rgba(217,70,239,0.15));
+  }
+  .profile-overlay {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    background: linear-gradient(transparent, rgba(0,0,0,0.9));
+    padding: 1.5rem 1rem 1rem;
+    transform: translateY(30px);
+    opacity: 0;
+    transition: all 0.3s ease;
+  }
+  .profile-preview:hover {
+    transform: scale(1.05);
+    box-shadow: 0 20px 60px rgba(255,46,136,0.25);
+  }
+  .profile-preview:hover .profile-overlay {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  .profile-name {
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+  .profile-info {
+    font-size: 0.75rem;
+    color: var(--text2);
+  }
+  .profile-glow {
+    position: absolute;
+    inset: -2px;
+    border-radius: 22px;
+    background: linear-gradient(135deg, var(--pink), var(--magenta), var(--purple));
+    opacity: 0;
+    z-index: -1;
+    transition: opacity 0.3s;
+  }
+  .profile-preview:hover .profile-glow { opacity: 0.6; }
+
+  /* Testimonials */
+  .testimonials {
+    padding: 5rem 3rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+  .testimonial-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 2rem;
+    backdrop-filter: blur(20px);
+    transition: all 0.3s ease;
+  }
+  .testimonial-card:hover {
+    border-color: rgba(255,46,136,0.25);
+    box-shadow: 0 15px 40px rgba(255,46,136,0.08);
+  }
+  .testimonial-stars {
+    color: var(--pink);
+    font-size: 0.9rem;
+    letter-spacing: 0.1em;
+    margin-bottom: 1rem;
+  }
+  .testimonial-text {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1.7;
+    color: var(--text2);
+    margin-bottom: 1.5rem;
+  }
+  .testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .author-avatar {
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    background: linear-gradient(135deg, var(--crimson), var(--pink));
+  }
+  .author-name {
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+  .author-loc {
+    font-size: 0.75rem;
+    color: var(--text2);
+  }
+
+  /* CTA Band */
+  .cta-band {
+    padding: 6rem 3rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-band::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, rgba(217,70,239,0.1) 0%, transparent 70%);
+  }
+  .cta-band-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    font-weight: 300;
+    margin-bottom: 1rem;
+    position: relative;
+  }
+  .cta-band-title em { font-style: italic; color: var(--pink); }
+
+  /* Footer */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2.5rem 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .footer-logo {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    font-weight: 600;
+    background: linear-gradient(135deg, #fff, var(--pink));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .footer-text {
+    font-size: 0.8rem;
+    color: var(--text2);
+  }
+
+  /* ==================== AUTH PAGES ==================== */
+  .auth-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5rem 1.5rem 2rem;
+    position: relative;
+  }
+  .auth-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+  .auth-bg-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+  }
+  .auth-bg-orb-1 {
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(217,70,239,0.12) 0%, transparent 70%);
+    top: -150px; right: -100px;
+  }
+  .auth-bg-orb-2 {
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(255,23,68,0.1) 0%, transparent 70%);
+    bottom: -100px; left: -100px;
+  }
+  .auth-card {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 460px;
+    background: var(--bg2);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 28px;
+    padding: 3rem;
+    backdrop-filter: blur(30px);
+    box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+    animation: fadeInUp 0.6s ease both;
+  }
+  .auth-logo-sm {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    background: linear-gradient(135deg, #fff, var(--pink), var(--magenta));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-align: center;
+    margin-bottom: 0.5rem;
+  }
+  .auth-subtitle {
+    font-size: 0.88rem;
+    color: var(--text2);
+    text-align: center;
+    margin-bottom: 2.5rem;
+  }
+  .form-group { margin-bottom: 1.2rem; }
+  .form-label {
+    display: block;
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text2);
+    margin-bottom: 0.5rem;
+  }
+  .form-input {
+    width: 100%;
+    padding: 0.85rem 1.1rem;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    color: var(--text1);
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    outline: none;
+    transition: all 0.3s ease;
+  }
+  .form-input:focus {
+    border-color: rgba(255,46,136,0.5);
+    background: rgba(255,46,136,0.04);
+    box-shadow: 0 0 0 3px rgba(255,46,136,0.1);
+  }
+  .form-input::placeholder { color: rgba(255,255,255,0.25); }
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  .btn-auth {
+    width: 100%;
+    padding: 1rem;
+    background: linear-gradient(135deg, var(--crimson), var(--pink));
+    border: none;
+    border-radius: 12px;
+    color: white;
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 0.5rem;
+    box-shadow: 0 4px 20px rgba(255,46,136,0.3);
+  }
+  .btn-auth:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(255,46,136,0.5);
+  }
+  .auth-divider {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 1.5rem 0;
+    color: var(--text2);
+    font-size: 0.8rem;
+  }
+  .auth-divider::before, .auth-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+  .auth-link {
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--text2);
+    margin-top: 1.5rem;
+  }
+  .auth-link a {
+    color: var(--pink);
+    text-decoration: none;
+    cursor: pointer;
+    transition: color 0.2s;
+  }
+  .auth-link a:hover { color: var(--magenta); }
+  .social-btn {
+    width: 100%;
+    padding: 0.75rem;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    color: var(--text1);
+    font-family: var(--font-sans);
+    font-size: 0.82rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+  }
+  .social-btn:hover {
+    background: rgba(255,255,255,0.08);
+    border-color: rgba(255,255,255,0.2);
+  }
+
+  /* ==================== EXPLORE / SWIPE PAGE ==================== */
+  .explore-layout {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    padding-top: 5rem;
+  }
+  .explore-sidebar {
+    background: var(--bg1);
+    border-right: 1px solid var(--border);
+    padding: 1.5rem;
+    overflow-y: auto;
+    position: sticky;
+    top: 5rem;
+    height: calc(100vh - 5rem);
+  }
+  .sidebar-title {
+    font-family: var(--font-sans);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text2);
+    margin-bottom: 1.2rem;
+  }
+  .filter-group { margin-bottom: 1.8rem; }
+  .filter-label {
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text2);
+    margin-bottom: 0.8rem;
+    display: block;
+  }
+  .range-input {
+    width: 100%;
+    -webkit-appearance: none;
+    height: 4px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--pink) 0%, var(--purple) 100%);
+    outline: none;
+    cursor: pointer;
+  }
+  .range-input::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    background: white;
+    box-shadow: 0 0 8px rgba(255,46,136,0.6);
+    cursor: pointer;
+  }
+  .range-value {
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    color: var(--pink);
+    margin-top: 0.4rem;
+    display: block;
+  }
+  .filter-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .filter-tag {
+    padding: 0.3rem 0.8rem;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    border-radius: 50px;
+    font-size: 0.75rem;
+    font-family: var(--font-sans);
+    color: var(--text2);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .filter-tag.active, .filter-tag:hover {
+    background: rgba(255,46,136,0.12);
+    border-color: var(--pink);
+    color: var(--pink);
+  }
+  .explore-main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 2.5rem 2rem;
+    position: relative;
+  }
+  .swipe-arena {
+    position: relative;
+    width: 380px;
+    height: 540px;
+    margin-bottom: 2rem;
+  }
+  .swipe-card {
+    position: absolute;
+    inset: 0;
+    border-radius: 28px;
+    overflow: hidden;
+    cursor: grab;
+    transition: transform 0.12s ease;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.6);
+    user-select: none;
+  }
+  .swipe-card:nth-child(2) {
+    transform: translateX(12px) translateY(12px) rotate(2deg);
+    z-index: 1;
+    filter: brightness(0.7);
+  }
+  .swipe-card:nth-child(3) {
+    transform: translateX(20px) translateY(22px) rotate(4deg);
+    z-index: 0;
+    filter: brightness(0.5);
+  }
+  .swipe-card:first-child { z-index: 2; }
+  .swipe-card-bg {
+    width: 100%; height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 8rem;
+  }
+  .swipe-card-info {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    background: linear-gradient(transparent, rgba(0,0,0,0.9) 40%);
+    padding: 3rem 1.8rem 1.8rem;
+  }
+  .swipe-name {
+    font-family: var(--font-sans);
+    font-size: 1.6rem;
+    font-weight: 700;
+  }
+  .swipe-age-loc {
+    font-size: 0.9rem;
+    color: var(--text2);
+    margin: 0.2rem 0 0.8rem;
+  }
+  .swipe-tags {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+  .swipe-tag {
+    padding: 0.25rem 0.7rem;
+    background: rgba(255,255,255,0.12);
+    border-radius: 50px;
+    font-size: 0.72rem;
+    font-family: var(--font-sans);
+  }
+  .swipe-indicator {
+    position: absolute;
+    top: 2rem;
+    padding: 0.6rem 1.5rem;
+    border-radius: 8px;
+    font-family: var(--font-sans);
+    font-size: 1.2rem;
+    font-weight: 800;
+    letter-spacing: 0.15em;
+    border: 3px solid;
+    opacity: 0;
+    transform: rotate(-15deg);
+    transition: opacity 0.15s;
+    pointer-events: none;
+    z-index: 10;
+  }
+  .swipe-indicator.like {
+    left: 1.5rem;
+    color: #00E676;
+    border-color: #00E676;
+    transform: rotate(-15deg);
+  }
+  .swipe-indicator.nope {
+    right: 1.5rem;
+    color: var(--crimson);
+    border-color: var(--crimson);
+    transform: rotate(15deg);
+  }
+  .swipe-actions {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+  }
+  .swipe-btn {
+    width: 64px; height: 64px;
+    border-radius: 50%;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+  }
+  .swipe-btn-nope {
+    background: rgba(255,23,68,0.15);
+    border: 2px solid rgba(255,23,68,0.4);
+    color: var(--crimson);
+  }
+  .swipe-btn-nope:hover {
+    background: rgba(255,23,68,0.3);
+    transform: scale(1.1);
+    box-shadow: 0 8px 25px rgba(255,23,68,0.3);
+  }
+  .swipe-btn-like {
+    width: 78px; height: 78px;
+    font-size: 2rem;
+    background: linear-gradient(135deg, var(--crimson), var(--pink));
+    border: none;
+    color: white;
+    box-shadow: 0 8px 25px rgba(255,46,136,0.45);
+  }
+  .swipe-btn-like:hover {
+    transform: scale(1.1);
+    box-shadow: 0 12px 35px rgba(255,46,136,0.65);
+  }
+  .swipe-btn-super {
+    background: rgba(255,196,0,0.12);
+    border: 2px solid rgba(255,196,0,0.4);
+    color: #FFC400;
+  }
+  .swipe-btn-super:hover {
+    background: rgba(255,196,0,0.25);
+    transform: scale(1.1);
+  }
+  .compat-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin-bottom: 0.8rem;
+  }
+  .compat-label {
+    font-family: var(--font-sans);
+    font-size: 0.7rem;
+    color: var(--text2);
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+  }
+  .compat-track {
+    flex: 1;
+    height: 4px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .compat-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--pink), var(--magenta));
+    border-radius: 2px;
+    transition: width 0.6s ease;
+  }
+  .compat-pct {
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--pink);
+    min-width: 34px;
+    text-align: right;
+  }
+
+  /* ==================== MATCHES PAGE ==================== */
+  .matches-layout {
+    min-height: 100vh;
+    padding-top: 5rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 0;
+  }
+  .matches-column {
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+  }
+  .matches-column:last-child { border-right: none; }
+  .col-header {
+    padding: 1.5rem 1.5rem 1rem;
+    border-bottom: 1px solid var(--border);
+    background: rgba(15,10,18,0.95);
+    backdrop-filter: blur(20px);
+    position: sticky;
+    top: 5rem;
+    z-index: 5;
+  }
+  .col-header-title {
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text2);
+  }
+  .col-header-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--crimson), var(--pink));
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: white;
+    margin-left: 0.5rem;
+    vertical-align: middle;
+  }
+  .matches-list { padding: 1rem; overflow-y: auto; }
+  .match-item {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 0.85rem 0.75rem;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: background 0.2s;
+    margin-bottom: 0.4rem;
+  }
+  .match-item:hover { background: rgba(255,255,255,0.04); }
+  .match-item.active { background: rgba(255,46,136,0.08); }
+  .match-avatar {
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    background: linear-gradient(135deg, var(--bg1), rgba(217,70,239,0.2));
+    flex-shrink: 0;
+    position: relative;
+  }
+  .match-online {
+    position: absolute;
+    bottom: 2px; right: 2px;
+    width: 11px; height: 11px;
+    border-radius: 50%;
+    background: #00E676;
+    border: 2px solid var(--bg0);
+  }
+  .match-name {
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+  .match-preview {
+    font-size: 0.78rem;
+    color: var(--text2);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 120px;
+  }
+  .match-time {
+    font-size: 0.7rem;
+    color: var(--text2);
+    margin-left: auto;
+    flex-shrink: 0;
+  }
+  .match-unread {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--pink);
+    flex-shrink: 0;
+  }
+
+  /* ==================== CHAT PAGE ==================== */
+  .chat-layout {
+    min-height: 100vh;
+    padding-top: 5rem;
+    display: grid;
+    grid-template-columns: 300px 1fr;
+  }
+  .chat-sidebar {
+    background: var(--bg1);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    position: sticky;
+    top: 5rem;
+    height: calc(100vh - 5rem);
+  }
+  .chat-sidebar-header {
+    padding: 1.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .chat-sidebar-title {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+  }
+  .chat-search {
+    position: relative;
+  }
+  .chat-search input {
+    width: 100%;
+    padding: 0.6rem 0.9rem 0.6rem 2.2rem;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text1);
+    font-size: 0.85rem;
+    font-family: var(--font-body);
+    outline: none;
+  }
+  .chat-search-icon {
+    position: absolute;
+    left: 0.7rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text2);
+    font-size: 0.9rem;
+  }
+  .chat-list { overflow-y: auto; flex: 1; padding: 0.75rem 0.75rem; }
+  .chat-item {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 0.85rem 0.75rem;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: background 0.2s;
+    margin-bottom: 0.25rem;
+  }
+  .chat-item:hover { background: rgba(255,255,255,0.04); }
+  .chat-item.active { background: rgba(255,46,136,0.1); }
+  .chat-item-avatar {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    background: linear-gradient(135deg, var(--bg0), rgba(124,58,237,0.3));
+    flex-shrink: 0;
+    position: relative;
+  }
+  .chat-item-online {
+    position: absolute;
+    bottom: 1px; right: 1px;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: #00E676;
+    border: 2px solid var(--bg1);
+  }
+  .chat-main {
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - 5rem);
+    position: sticky;
+    top: 5rem;
+  }
+  .chat-header {
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background: rgba(15,10,18,0.95);
+    backdrop-filter: blur(20px);
+  }
+  .chat-header-avatar {
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    background: linear-gradient(135deg, var(--bg1), rgba(217,70,239,0.3));
+    border: 2px solid rgba(255,46,136,0.3);
+  }
+  .chat-header-name {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    font-weight: 700;
+  }
+  .chat-header-status {
+    font-size: 0.78rem;
+    color: #00E676;
+  }
+  .chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    background: var(--bg0);
+  }
+  .chat-messages::-webkit-scrollbar { width: 4px; }
+  .chat-messages::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+  .msg-bubble {
+    max-width: 70%;
+    padding: 0.85rem 1.1rem;
+    border-radius: 18px;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    animation: msgPop 0.25s ease both;
+  }
+  @keyframes msgPop {
+    from { opacity: 0; transform: scale(0.85) translateY(10px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  .msg-sent {
+    align-self: flex-end;
+    background: linear-gradient(135deg, var(--crimson), var(--pink));
+    border-bottom-right-radius: 4px;
+    color: white;
+  }
+  .msg-received {
+    align-self: flex-start;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid var(--border);
+    border-bottom-left-radius: 4px;
+    color: var(--text1);
+  }
+  .msg-time {
+    font-size: 0.68rem;
+    color: rgba(255,255,255,0.45);
+    margin-top: 0.3rem;
+  }
+  .msg-sent .msg-time { text-align: right; color: rgba(255,255,255,0.5); }
+  .msg-received .msg-time { color: var(--text2); }
+  .typing-indicator {
+    align-self: flex-start;
+    padding: 0.85rem 1.2rem;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    border-bottom-left-radius: 4px;
+    display: flex;
+    gap: 4px;
+    align-items: center;
+  }
+  .typing-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--text2);
+    animation: typingBounce 1.2s ease infinite;
+  }
+  .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+  .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes typingBounce {
+    0%, 100% { transform: translateY(0); opacity: 0.5; }
+    50% { transform: translateY(-5px); opacity: 1; }
+  }
+  .chat-input-area {
+    padding: 1rem 1.5rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    background: rgba(15,10,18,0.95);
+  }
+  .chat-input {
+    flex: 1;
+    padding: 0.75rem 1rem;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border);
+    border-radius: 50px;
+    color: var(--text1);
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.25s;
+  }
+  .chat-input:focus { border-color: rgba(255,46,136,0.4); }
+  .chat-send {
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--crimson), var(--pink));
+    border: none;
+    color: white;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 15px rgba(255,46,136,0.35);
+  }
+  .chat-send:hover { transform: scale(1.1); box-shadow: 0 6px 20px rgba(255,46,136,0.5); }
+
+  /* ==================== PROFILE PAGE ==================== */
+  .profile-page {
+    min-height: 100vh;
+    padding-top: 5rem;
+    max-width: 900px;
+    margin: 0 auto;
+    padding-left: 2rem;
+    padding-right: 2rem;
+    padding-bottom: 4rem;
+  }
+  .profile-hero {
+    position: relative;
+    border-radius: 28px;
+    overflow: hidden;
+    margin-bottom: 2rem;
+    height: 260px;
+  }
+  .profile-cover {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #1a0a2e 0%, #2d0a1e 30%, #0a0a2e 70%, #1a0a1a 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 5rem;
+    position: relative;
+  }
+  .profile-cover::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(217,70,239,0.2), rgba(255,46,136,0.15), rgba(124,58,237,0.2));
+  }
+  .profile-avatar-wrap {
+    position: absolute;
+    bottom: -50px;
+    left: 2.5rem;
+  }
+  .profile-avatar-lg {
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--crimson), var(--pink), var(--magenta));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    border: 4px solid var(--bg0);
+    box-shadow: 0 0 30px rgba(255,46,136,0.4);
+  }
+  .profile-edit-btn {
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+    padding: 0.5rem 1.2rem;
+    background: rgba(0,0,0,0.5);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 50px;
+    color: white;
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    transition: all 0.25s;
+  }
+  .profile-edit-btn:hover {
+    background: rgba(255,46,136,0.2);
+    border-color: var(--pink);
+  }
+  .profile-info-section {
+    padding-top: 4rem;
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: 2rem;
+  }
+  .profile-name-lg {
+    font-family: var(--font-sans);
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+  }
+  .profile-details-row {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-bottom: 1.2rem;
+  }
+  .profile-detail {
+    font-size: 0.87rem;
+    color: var(--text2);
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+  .profile-bio {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1.8;
+    color: var(--text2);
+    margin-bottom: 1.5rem;
+  }
+  .profile-interests {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+  }
+  .interest-tag {
+    padding: 0.35rem 0.9rem;
+    background: rgba(255,46,136,0.1);
+    border: 1px solid rgba(255,46,136,0.25);
+    border-radius: 50px;
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    color: var(--pink);
+  }
+  .profile-sidebar-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 1.5rem;
+    backdrop-filter: blur(20px);
+    height: fit-content;
+  }
+  .profile-sidebar-title {
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text2);
+    margin-bottom: 1.2rem;
+  }
+  .profile-stat {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .profile-stat:last-child { border-bottom: none; }
+  .profile-stat-label { font-size: 0.85rem; color: var(--text2); }
+  .profile-stat-value {
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--pink);
+  }
+
+  /* ==================== DASHBOARD PAGE ==================== */
+  .dashboard-layout {
+    min-height: 100vh;
+    padding-top: 5rem;
+    display: grid;
+    grid-template-columns: 240px 1fr;
+  }
+  .dash-sidebar {
+    background: var(--bg1);
+    border-right: 1px solid var(--border);
+    padding: 2rem 1rem;
+    position: sticky;
+    top: 5rem;
+    height: calc(100vh - 5rem);
+    overflow-y: auto;
+  }
+  .dash-nav-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-bottom: 0.25rem;
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text2);
+  }
+  .dash-nav-item:hover { background: rgba(255,255,255,0.05); color: var(--text1); }
+  .dash-nav-item.active { background: rgba(255,46,136,0.1); color: var(--pink); }
+  .dash-nav-icon { font-size: 1.1rem; }
+  .dash-main { padding: 2.5rem; overflow-y: auto; }
+  .dash-greeting {
+    font-family: var(--font-display);
+    font-size: 2.2rem;
+    font-weight: 300;
+    margin-bottom: 0.5rem;
+  }
+  .dash-greeting em { font-style: italic; color: var(--pink); }
+  .dash-subtext {
+    font-size: 0.9rem;
+    color: var(--text2);
+    margin-bottom: 2.5rem;
+  }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+  .stat-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 1.5rem;
+    backdrop-filter: blur(20px);
+    transition: all 0.3s;
+  }
+  .stat-card:hover {
+    border-color: rgba(255,46,136,0.2);
+    transform: translateY(-3px);
+  }
+  .stat-card-icon { font-size: 1.8rem; margin-bottom: 0.75rem; }
+  .stat-card-value {
+    font-family: var(--font-display);
+    font-size: 2.2rem;
+    font-weight: 600;
+    background: linear-gradient(135deg, var(--text1), var(--pink));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .stat-card-label {
+    font-family: var(--font-sans);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text2);
+    margin-top: 0.2rem;
+  }
+  .stat-card-change {
+    font-size: 0.78rem;
+    margin-top: 0.5rem;
+    color: #00E676;
+  }
+  .dash-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+  .dash-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 1.5rem;
+    backdrop-filter: blur(20px);
+  }
+  .dash-card-title {
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text2);
+    margin-bottom: 1.5rem;
+  }
+  /* Progress bar chart */
+  .progress-item { margin-bottom: 1rem; }
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.4rem;
+    font-size: 0.83rem;
+  }
+  .progress-label span:last-child { color: var(--pink); font-weight: 600; }
+  .progress-track {
+    height: 6px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    border-radius: 3px;
+    background: linear-gradient(90deg, var(--crimson), var(--magenta));
+    transition: width 1s ease;
+  }
+  /* Activity list */
+  .activity-item {
+    display: flex;
+    gap: 0.85rem;
+    padding: 0.7rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .activity-item:last-child { border-bottom: none; }
+  .activity-icon {
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+    background: rgba(255,46,136,0.1);
+  }
+  .activity-text { font-size: 0.83rem; line-height: 1.5; }
+  .activity-time { font-size: 0.72rem; color: var(--text2); margin-top: 0.15rem; }
+
+  /* Notifications bell badge */
+  .notif-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    background: var(--crimson);
+    font-size: 0.6rem;
+    font-weight: 700;
+    color: white;
+    margin-left: 0.3rem;
+    vertical-align: middle;
+  }
+
+  /* ==================== SUBSCRIPTION PAGE ==================== */
+  .plans-page {
+    min-height: 100vh;
+    padding: 7rem 2rem;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+  .plans-header { text-align: center; margin-bottom: 4rem; }
+  .plans-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+  }
+  .plan-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 2.5rem 2rem;
+    backdrop-filter: blur(20px);
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .plan-card.featured {
+    border-color: rgba(255,46,136,0.4);
+    box-shadow: 0 0 40px rgba(255,46,136,0.12);
+  }
+  .plan-card.featured::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255,46,136,0.06), rgba(217,70,239,0.04));
+  }
+  .plan-badge {
+    position: absolute;
+    top: 1.5rem; right: 1.5rem;
+    padding: 0.25rem 0.75rem;
+    background: linear-gradient(135deg, var(--crimson), var(--pink));
+    border-radius: 50px;
+    font-family: var(--font-sans);
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .plan-name {
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text2);
+    margin-bottom: 0.75rem;
+    position: relative;
+  }
+  .plan-price {
+    position: relative;
+    font-family: var(--font-display);
+    font-size: 3.5rem;
+    font-weight: 600;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+  .plan-price-currency {
+    font-size: 1.2rem;
+    vertical-align: super;
+    color: var(--text2);
+  }
+  .plan-period {
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    color: var(--text2);
+    margin-bottom: 2rem;
+    position: relative;
+  }
+  .plan-features {
+    list-style: none;
+    margin-bottom: 2rem;
+    position: relative;
+  }
+  .plan-feature {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.5rem 0;
+    font-size: 0.87rem;
+    color: var(--text2);
+    border-bottom: 1px solid var(--border);
+  }
+  .plan-feature:last-child { border-bottom: none; }
+  .plan-feature-check { color: #00E676; font-weight: 700; }
+  .plan-feature-x { color: rgba(255,255,255,0.2); font-weight: 700; }
+
+  /* ==================== 404 PAGE ==================== */
+  .page-404 {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 5rem 2rem;
+    position: relative;
+  }
+  .num-404 {
+    font-family: var(--font-display);
+    font-size: clamp(8rem, 18vw, 16rem);
+    font-weight: 300;
+    font-style: italic;
+    background: linear-gradient(135deg, rgba(255,46,136,0.3), rgba(217,70,239,0.2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 0.9;
+    margin-bottom: 2rem;
+    animation: floatNum 4s ease-in-out infinite;
+  }
+  @keyframes floatNum {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+  }
+
+  /* ==================== TOAST ==================== */
+  .toast-container {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    pointer-events: none;
+  }
+  .toast {
+    padding: 1rem 1.4rem;
+    border-radius: 14px;
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.1);
+    font-family: var(--font-sans);
+    font-size: 0.83rem;
+    font-weight: 500;
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    animation: toastIn 0.35s ease both;
+    pointer-events: all;
+    min-width: 260px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+  }
+  @keyframes toastIn {
+    from { opacity: 0; transform: translateX(30px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+  .toast.toast-success { background: rgba(0, 200, 100, 0.15); border-color: rgba(0,230,118,0.3); }
+  .toast.toast-error { background: rgba(255,23,68,0.15); border-color: rgba(255,23,68,0.3); }
+  .toast.toast-info { background: rgba(124,58,237,0.2); border-color: rgba(124,58,237,0.35); }
+
+  /* ==================== MATCH MODAL ==================== */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    backdrop-filter: blur(12px);
+    z-index: 500;
+    display: none;
+    align-items: center;
+    justify-content: center;
+  }
+  .modal-overlay.visible { display: flex; }
+  .match-modal {
+    text-align: center;
+    padding: 4rem 3rem;
+    max-width: 420px;
+    animation: fadeInUp 0.5s ease both;
+    position: relative;
+  }
+  .match-modal-hearts {
+    font-size: 4rem;
+    margin-bottom: 1.5rem;
+    animation: heartBeat 0.8s ease infinite alternate;
+  }
+  @keyframes heartBeat {
+    from { transform: scale(1); }
+    to { transform: scale(1.1); }
+  }
+  .match-modal-title {
+    font-family: var(--font-display);
+    font-size: 3rem;
+    font-weight: 300;
+    font-style: italic;
+    background: linear-gradient(135deg, var(--pink), var(--magenta));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 0.75rem;
+  }
+  .match-modal-sub {
+    font-size: 0.9rem;
+    color: var(--text2);
+    margin-bottom: 2.5rem;
+    line-height: 1.7;
+  }
+  .match-avatars {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-bottom: 2.5rem;
+  }
+  .match-avatar-circle {
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    border: 3px solid var(--pink);
+    box-shadow: 0 0 25px rgba(255,46,136,0.4);
+  }
+
+  /* Scrollbars */
+  ::-webkit-scrollbar { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(255,46,136,0.3); }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .explore-layout { grid-template-columns: 1fr; }
+    .explore-sidebar { display: none; }
+    .matches-layout { grid-template-columns: 1fr; }
+    .chat-layout { grid-template-columns: 1fr; }
+    .chat-sidebar { display: none; }
+    .dashboard-layout { grid-template-columns: 1fr; }
+    .dash-sidebar { display: none; }
+    .profile-info-section { grid-template-columns: 1fr; }
+    .dash-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Particles -->
+<div id="particles"></div>
+
+<!-- Navigation -->
+<nav id="main-nav">
+  <div class="nav-logo">VELVET</div>
+  <ul class="nav-links">
+    <li><a onclick="showPage('landing')">Home</a></li>
+    <li><a onclick="showPage('explore')">Explore</a></li>
+    <li><a onclick="showPage('matches')">Matches</a></li>
+    <li><a onclick="showPage('chat')">Messages</a></li>
+    <li><a onclick="showPage('plans')">Plans</a></li>
+  </ul>
+  <button class="nav-cta" onclick="showPage('register')">Join Now</button>
+</nav>
+
+<!-- Toast Container -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- Match Modal -->
+<div class="modal-overlay" id="matchModal" onclick="closeMatchModal(event)">
+  <div class="match-modal">
+    <div class="match-avatars">
+      <div class="match-avatar-circle">😍</div>
+      <div class="match-avatar-circle" id="matchModalAvatar">💫</div>
+    </div>
+    <div class="match-modal-hearts">💕</div>
+    <div class="match-modal-title">It's a Match!</div>
+    <div class="match-modal-sub">You and <span id="matchModalName">Sofia</span> liked each other.<br>Start a conversation now!</div>
+    <button class="btn-primary" onclick="showPage('chat'); closeMatchModal()">Send a Message</button>
+    <div style="margin-top:1rem;">
+      <button class="btn-outline" onclick="closeMatchModal()">Keep Exploring</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== LANDING PAGE ==================== -->
+<div class="page active" id="page-landing">
+  <!-- Particles background layer -->
+  <div style="position:relative;">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-bg">
+        <div class="hero-orb hero-orb-1"></div>
+        <div class="hero-orb hero-orb-2"></div>
+        <div class="hero-orb hero-orb-3"></div>
+      </div>
+      <div class="hero-content">
+        <div class="hero-tagline">✦ The New Standard in Connection ✦</div>
+        <h1 class="hero-title">Where <em>Desire</em><br>Meets <em>Destiny</em></h1>
+        <p class="hero-sub">Velvet is the world's most exclusive dating experience — crafted for those who refuse to settle. Intelligent matching. Real chemistry. Pure luxury.</p>
+        <div class="hero-actions">
+          <button class="btn-primary" onclick="showPage('register')">Begin Your Journey</button>
+          <button class="btn-outline" onclick="showPage('explore')">Explore Profiles</button>
+        </div>
+        <div class="stats-bar">
+          <div class="stat-item">
+            <div class="stat-number">2.8M</div>
+            <div class="stat-label">Active Members</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">94%</div>
+            <div class="stat-label">Match Success Rate</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">340K</div>
+            <div class="stat-label">Couples United</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">187</div>
+            <div class="stat-label">Countries</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <div style="position:relative; background: linear-gradient(180deg, transparent, var(--bg1) 30%, var(--bg1) 70%, transparent);">
+      <section class="section">
+        <div class="section-label">✦ Why Velvet</div>
+        <h2 class="section-title">Built for <em>extraordinary</em><br>connections</h2>
+        <p class="section-sub">Every detail of Velvet has been obsessed over — from our AI-powered compatibility engine to the cinematic profiles that let your true self shine.</p>
+        <div class="features-grid">
+          <div class="feature-card">
+            <span class="feature-icon">🧠</span>
+            <div class="feature-title">Neural Compatibility Engine</div>
+            <p class="feature-desc">Our proprietary AI analyzes 150+ personality dimensions to surface genuinely compatible connections — not just attractive faces.</p>
+          </div>
+          <div class="feature-card">
+            <span class="feature-icon">🔐</span>
+            <div class="feature-title">Members-Only Exclusivity</div>
+            <p class="feature-desc">Every profile is verified by our team. Only real, quality people who meet our community standards gain access.</p>
+          </div>
+          <div class="feature-card">
+            <span class="feature-icon">💬</span>
+            <div class="feature-title">Immersive Messaging</div>
+            <p class="feature-desc">Real-time conversations with voice notes, reactions, and dynamic chat features that make every interaction memorable.</p>
+          </div>
+          <div class="feature-card">
+            <span class="feature-icon">🎭</span>
+            <div class="feature-title">Cinematic Profiles</div>
+            <p class="feature-desc">Story-style profiles with photos, personality insights, and curated prompts that reveal the real person behind the photo.</p>
+          </div>
+          <div class="feature-card">
+            <span class="feature-icon">🌍</span>
+            <div class="feature-title">Global & Local</div>
+            <p class="feature-desc">Whether you're looking nearby or across the world, Velvet's intelligent location system connects you with the right people.</p>
+          </div>
+          <div class="feature-card">
+            <span class="feature-icon">🛡️</span>
+            <div class="feature-title">Absolute Privacy</div>
+            <p class="feature-desc">Military-grade encryption, photo blur controls, and granular privacy settings so you share only what you want, with who you want.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- PROFILES SHOWCASE -->
+    <div class="profiles-showcase">
+      <div style="max-width:1100px; margin:0 auto; text-align:center;">
+        <div class="section-label">✦ Who You'll Meet</div>
+        <h2 class="section-title" style="max-width:500px; margin:0 auto 1rem;">Real people.<br><em>Real chemistry.</em></h2>
+        <p style="color:var(--text2); font-size:0.95rem; margin-bottom:0;">Hundreds of quality profiles curated for you daily.</p>
+      </div>
+      <div class="profiles-bg-line"></div>
+      <div class="profiles-row">
+        <div class="profile-preview" onclick="showPage('explore')">
+          <div class="profile-glow"></div>
+          <div class="profile-placeholder" style="background:linear-gradient(135deg,#1a0020,#3d0035,#1a001a);">💃</div>
+          <div class="profile-overlay">
+            <div class="profile-name">Isabella, 27</div>
+            <div class="profile-info">📍 Milan · Designer</div>
+          </div>
+        </div>
+        <div class="profile-preview" onclick="showPage('explore')">
+          <div class="profile-glow"></div>
+          <div class="profile-placeholder" style="background:linear-gradient(135deg,#001a35,#001a20,#0d001a);">🧑‍🎨</div>
+          <div class="profile-overlay">
+            <div class="profile-name">Marcus, 31</div>
+            <div class="profile-info">📍 Paris · Architect</div>
+          </div>
+        </div>
+        <div class="profile-preview" onclick="showPage('explore')">
+          <div class="profile-glow"></div>
+          <div class="profile-placeholder" style="background:linear-gradient(135deg,#200020,#1a0020,#350020);">🌺</div>
+          <div class="profile-overlay">
+            <div class="profile-name">Yuki, 25</div>
+            <div class="profile-info">📍 Tokyo · Musician</div>
+          </div>
+        </div>
+        <div class="profile-preview" onclick="showPage('explore')">
+          <div class="profile-glow"></div>
+          <div class="profile-placeholder" style="background:linear-gradient(135deg,#1a1a00,#201a00,#1a0010);">👨‍💼</div>
+          <div class="profile-overlay">
+            <div class="profile-name">Alejandro, 33</div>
+            <div class="profile-info">📍 NYC · Filmmaker</div>
+          </div>
+        </div>
+        <div class="profile-preview" onclick="showPage('explore')">
+          <div class="profile-glow"></div>
+          <div class="profile-placeholder" style="background:linear-gradient(135deg,#00201a,#001a20,#00103a);">💫</div>
+          <div class="profile-overlay">
+            <div class="profile-name">Aria, 29</div>
+            <div class="profile-info">📍 London · Writer</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TESTIMONIALS -->
+    <div class="testimonials">
+      <div style="text-align:center; margin-bottom:1rem;">
+        <div class="section-label">✦ Success Stories</div>
+        <h2 class="section-title">Love found <em>here</em></h2>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"I was skeptical about apps. Two months on Velvet and I met someone who feels like they were custom-made for me. We move in together next month."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">💑</div>
+            <div>
+              <div class="author-name">Priya & James</div>
+              <div class="author-loc">Singapore · Together 8 months</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"The compatibility percentage is scarily accurate. I matched 96% with someone — we talked for four hours the first night. Engaged last spring."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">💍</div>
+            <div>
+              <div class="author-name">Camille & Noah</div>
+              <div class="author-loc">Paris · Engaged</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"Finally an app where I feel safe and the people are genuinely interesting. Velvet filters out the noise. Met my person here within three weeks."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">🌹</div>
+            <div>
+              <div class="author-name">Sofia</div>
+              <div class="author-loc">Barcelona · In a relationship</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA BAND -->
+    <div class="cta-band">
+      <h2 class="cta-band-title">Your <em>person</em> is already here.<br>Are you?</h2>
+      <p style="color:var(--text2); font-size:0.95rem; margin:1rem auto 2.5rem; max-width:440px; line-height:1.8;">Join 2.8 million members who chose to stop settling. Create your profile in under 3 minutes.</p>
+      <button class="btn-primary" style="font-size:0.85rem; padding:1.1rem 3rem;" onclick="showPage('register')">Create Your Profile — Free</button>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-logo">VELVET</div>
+      <div class="footer-text">© 2025 Velvet Inc. · Privacy · Terms · Safety</div>
+      <div style="display:flex; gap:1rem;">
+        <button class="btn-outline" style="padding:0.5rem 1.2rem; font-size:0.75rem;" onclick="showPage('login')">Sign In</button>
+        <button class="btn-primary" style="padding:0.5rem 1.2rem; font-size:0.75rem;" onclick="showPage('register')">Join Free</button>
+      </div>
+    </footer>
+  </div>
+</div>
+
+<!-- ==================== LOGIN PAGE ==================== -->
+<div class="page" id="page-login">
+  <div class="auth-page">
+    <div class="auth-bg">
+      <div class="auth-bg-orb auth-bg-orb-1"></div>
+      <div class="auth-bg-orb auth-bg-orb-2"></div>
+    </div>
+    <div class="auth-card">
+      <div class="auth-logo-sm">VELVET</div>
+      <div class="auth-subtitle">Welcome back, beautiful.</div>
+      <div class="form-group">
+        <label class="form-label">Email Address</label>
+        <input class="form-input" type="email" placeholder="you@example.com">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <input class="form-input" type="password" placeholder="••••••••••">
+      </div>
+      <div style="text-align:right; margin-bottom:1.5rem; margin-top:-0.5rem;">
+        <a style="font-size:0.8rem; color:var(--pink); cursor:pointer;" onclick="showPage('forgot')">Forgot password?</a>
+      </div>
+      <button class="btn-auth" onclick="handleLogin()">Sign In</button>
+      <div class="auth-divider">or continue with</div>
+      <div style="display:flex; gap:0.75rem;">
+        <button class="social-btn">🇬 Google</button>
+        <button class="social-btn">🍎 Apple</button>
+      </div>
+      <div class="auth-link">No account? <a onclick="showPage('register')">Create one — it's free</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== REGISTER PAGE ==================== -->
+<div class="page" id="page-register">
+  <div class="auth-page">
+    <div class="auth-bg">
+      <div class="auth-bg-orb auth-bg-orb-1"></div>
+      <div class="auth-bg-orb auth-bg-orb-2"></div>
+    </div>
+    <div class="auth-card">
+      <div class="auth-logo-sm">VELVET</div>
+      <div class="auth-subtitle">Your extraordinary connection awaits.</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">First Name</label>
+          <input class="form-input" type="text" placeholder="Sofia">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Age</label>
+          <input class="form-input" type="number" placeholder="28" min="18">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email Address</label>
+        <input class="form-input" type="email" placeholder="you@example.com">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <input class="form-input" type="password" placeholder="Choose a strong password">
+      </div>
+      <div class="form-group">
+        <label class="form-label">I am</label>
+        <select class="form-input" style="cursor:pointer;">
+          <option value="" disabled selected>Select your identity</option>
+          <option>A woman</option>
+          <option>A man</option>
+          <option>Non-binary</option>
+          <option>Prefer to self-describe</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Interested In</label>
+        <select class="form-input" style="cursor:pointer;">
+          <option value="" disabled selected>Select preference</option>
+          <option>Women</option>
+          <option>Men</option>
+          <option>Everyone</option>
+        </select>
+      </div>
+      <button class="btn-auth" onclick="handleRegister()">Create My Profile</button>
+      <div class="auth-link">Already a member? <a onclick="showPage('login')">Sign in here</a></div>
+      <div style="text-align:center; margin-top:1rem; font-size:0.73rem; color:var(--text2); line-height:1.6;">By joining, you agree to our Terms of Service and Privacy Policy. Must be 18+.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== FORGOT PASSWORD PAGE ==================== -->
+<div class="page" id="page-forgot">
+  <div class="auth-page">
+    <div class="auth-bg">
+      <div class="auth-bg-orb auth-bg-orb-1"></div>
+      <div class="auth-bg-orb auth-bg-orb-2"></div>
+    </div>
+    <div class="auth-card" style="max-width:400px;">
+      <div style="font-size:2.5rem; text-align:center; margin-bottom:1rem;">🔑</div>
+      <div class="auth-logo-sm">Reset Password</div>
+      <div class="auth-subtitle">Enter your email and we'll send you a reset link.</div>
+      <div class="form-group">
+        <label class="form-label">Email Address</label>
+        <input class="form-input" type="email" placeholder="you@example.com">
+      </div>
+      <button class="btn-auth" onclick="showToast('Reset link sent! Check your inbox.','success'); showPage('login');">Send Reset Link</button>
+      <div class="auth-link"><a onclick="showPage('login')">← Back to Sign In</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== EXPLORE PAGE ==================== -->
+<div class="page" id="page-explore">
+  <div class="explore-layout">
+    <!-- Sidebar filters -->
+    <div class="explore-sidebar">
+      <div class="sidebar-title">Filters</div>
+      <div class="filter-group">
+        <label class="filter-label">Age Range</label>
+        <input type="range" class="range-input" id="ageRange" min="18" max="65" value="35" oninput="document.getElementById('ageVal').textContent='18–'+this.value">
+        <span class="range-value" id="ageVal">18–35</span>
+      </div>
+      <div class="filter-group">
+        <label class="filter-label">Distance</label>
+        <input type="range" class="range-input" min="1" max="200" value="50" oninput="document.getElementById('distVal').textContent=this.value+' km'">
+        <span class="range-value" id="distVal">50 km</span>
+      </div>
+      <div class="filter-group">
+        <label class="filter-label">Interests</label>
+        <div class="filter-tags">
+          <span class="filter-tag active">Travel</span>
+          <span class="filter-tag">Music</span>
+          <span class="filter-tag active">Art</span>
+          <span class="filter-tag">Fitness</span>
+          <span class="filter-tag">Food</span>
+          <span class="filter-tag">Film</span>
+          <span class="filter-tag">Books</span>
+          <span class="filter-tag">Tech</span>
+          <span class="filter-tag active">Nature</span>
+          <span class="filter-tag">Fashion</span>
+        </div>
+      </div>
+      <div class="filter-group">
+        <label class="filter-label">Looking For</label>
+        <div class="filter-tags">
+          <span class="filter-tag active">Relationship</span>
+          <span class="filter-tag">Friendship</span>
+          <span class="filter-tag">Casual</span>
+        </div>
+      </div>
+      <div class="filter-group">
+        <label class="filter-label">Height</label>
+        <input type="range" class="range-input" min="150" max="210" value="180" oninput="document.getElementById('htVal').textContent=this.value+' cm'">
+        <span class="range-value" id="htVal">180 cm</span>
+      </div>
+    </div>
+    <!-- Swipe main -->
+    <div class="explore-main">
+      <h2 style="font-family:var(--font-sans); font-size:0.75rem; font-weight:600; letter-spacing:0.2em; text-transform:uppercase; color:var(--text2); margin-bottom:2rem;">
+        ✦ Curated For You Today
+      </h2>
+      <!-- Compat bar -->
+      <div class="compat-bar" style="width:380px;">
+        <span class="compat-label">Compatibility</span>
+        <div class="compat-track">
+          <div class="compat-fill" id="compatFill" style="width:87%;"></div>
+        </div>
+        <span class="compat-pct" id="compatPct">87%</span>
+      </div>
+      <!-- Swipe cards -->
+      <div class="swipe-arena" id="swipeArena">
+        <!-- Cards generated by JS -->
+      </div>
+      <!-- Actions -->
+      <div class="swipe-actions">
+        <button class="swipe-btn swipe-btn-nope" onclick="swipe('left')" title="Pass">✕</button>
+        <button class="swipe-btn swipe-btn-super" title="Super Like" onclick="showToast('Super Like sent! ⭐','info')">⭐</button>
+        <button class="swipe-btn swipe-btn-like" onclick="swipe('right')" title="Like">♥</button>
+      </div>
+      <div style="margin-top:1.5rem; display:flex; gap:2rem; text-align:center;">
+        <div style="font-size:0.75rem; color:var(--text2);"><div style="font-family:var(--font-sans);font-weight:700;font-size:1.1rem;color:var(--text1);" id="likeCount">0</div>Likes Today</div>
+        <div style="font-size:0.75rem; color:var(--text2);"><div style="font-family:var(--font-sans);font-weight:700;font-size:1.1rem;color:var(--text1);" id="passCount">0</div>Passed</div>
+        <div style="font-size:0.75rem; color:var(--text2);"><div style="font-family:var(--font-sans);font-weight:700;font-size:1.1rem;color:var(--text1);" id="matchCount">0</div>Matches</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MATCHES PAGE ==================== -->
+<div class="page" id="page-matches">
+  <div class="matches-layout">
+    <!-- Mutual Likes -->
+    <div class="matches-column">
+      <div class="col-header">
+        <span class="col-header-title">Mutual Likes <span class="col-header-count">8</span></span>
+      </div>
+      <div class="matches-list" id="mutualList"></div>
+    </div>
+    <!-- New Matches -->
+    <div class="matches-column">
+      <div class="col-header">
+        <span class="col-header-title">New Matches <span class="col-header-count">12</span></span>
+      </div>
+      <div class="matches-list" id="newMatchList"></div>
+    </div>
+    <!-- Conversations -->
+    <div class="matches-column">
+      <div class="col-header">
+        <span class="col-header-title">Conversations <span class="col-header-count">5</span></span>
+      </div>
+      <div class="matches-list" id="convList"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== CHAT PAGE ==================== -->
+<div class="page" id="page-chat">
+  <div class="chat-layout">
+    <!-- Chat sidebar -->
+    <div class="chat-sidebar">
+      <div class="chat-sidebar-header">
+        <div class="chat-sidebar-title">Messages</div>
+        <div class="chat-search">
+          <span class="chat-search-icon">🔍</span>
+          <input type="text" placeholder="Search conversations…">
+        </div>
+      </div>
+      <div class="chat-list" id="chatList"></div>
+    </div>
+    <!-- Chat main -->
+    <div class="chat-main">
+      <div class="chat-header">
+        <div class="chat-header-avatar" id="chatHeaderAvatar">💫</div>
+        <div>
+          <div class="chat-header-name" id="chatHeaderName">Sofia</div>
+          <div class="chat-header-status">● Online now</div>
+        </div>
+        <div style="margin-left:auto; display:flex; gap:0.75rem;">
+          <button style="background:none;border:none;cursor:pointer;font-size:1.2rem;" title="Voice call">📞</button>
+          <button style="background:none;border:none;cursor:pointer;font-size:1.2rem;" title="Video call">🎥</button>
+          <button style="background:none;border:none;cursor:pointer;font-size:1.2rem;" title="Profile">👤</button>
+        </div>
+      </div>
+      <div class="chat-messages" id="chatMessages">
+        <!-- Messages rendered by JS -->
+      </div>
+      <div class="chat-input-area">
+        <button style="background:none;border:none;cursor:pointer;font-size:1.3rem;">😊</button>
+        <input class="chat-input" type="text" placeholder="Type a message…" id="chatInputField" onkeydown="if(event.key==='Enter') sendMessage()">
+        <button class="chat-send" onclick="sendMessage()">➤</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== PROFILE PAGE ==================== -->
+<div class="page" id="page-profile">
+  <div class="profile-page">
+    <div class="profile-hero">
+      <div class="profile-cover" style="background:linear-gradient(135deg,#1a0a2e,#2d0a1e,#0a0a2e);">
+        <span style="position:relative;z-index:1;font-size:6rem;">🌸</span>
+      </div>
+      <div class="profile-avatar-wrap">
+        <div class="profile-avatar-lg">🌸</div>
+      </div>
+      <button class="profile-edit-btn" onclick="showToast('Profile editor opening…','info')">✏ Edit Profile</button>
+    </div>
+    <div class="profile-info-section">
+      <div>
+        <div class="profile-name-lg">Sofia Reyes <span style="color:var(--pink);font-size:1rem;">✓</span></div>
+        <div class="profile-details-row">
+          <span class="profile-detail">🎂 28 years old</span>
+          <span class="profile-detail">📍 Barcelona, Spain</span>
+          <span class="profile-detail">💼 UX Designer</span>
+          <span class="profile-detail">🎓 Architecture, 2018</span>
+        </div>
+        <p class="profile-bio">"I believe the best conversations happen over good wine and honest questions. I collect sunsets, design beautiful things, and laugh too loudly in quiet restaurants."</p>
+        <div class="profile-interests">
+          <span class="interest-tag">🎨 Art & Design</span>
+          <span class="interest-tag">✈️ Travel</span>
+          <span class="interest-tag">📚 Books</span>
+          <span class="interest-tag">🎵 Live Music</span>
+          <span class="interest-tag">🍷 Wine Tasting</span>
+          <span class="interest-tag">🧘 Yoga</span>
+          <span class="interest-tag">🎬 Indie Films</span>
+          <span class="interest-tag">🌿 Plant Mom</span>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-top:1.5rem;">
+          <div style="background:var(--bg2); border:1px solid var(--border); border-radius:16px; padding:1.2rem;">
+            <div class="profile-stat-label" style="font-size:0.78rem;margin-bottom:0.3rem;">Looking for</div>
+            <div style="font-weight:600;font-size:0.95rem;">A genuine relationship</div>
+          </div>
+          <div style="background:var(--bg2); border:1px solid var(--border); border-radius:16px; padding:1.2rem;">
+            <div class="profile-stat-label" style="font-size:0.78rem;margin-bottom:0.3rem;">Languages</div>
+            <div style="font-weight:600;font-size:0.95rem;">Spanish, English, Italian</div>
+          </div>
+          <div style="background:var(--bg2); border:1px solid var(--border); border-radius:16px; padding:1.2rem;">
+            <div class="profile-stat-label" style="font-size:0.78rem;margin-bottom:0.3rem;">Personality</div>
+            <div style="font-weight:600;font-size:0.95rem;">ENFJ — The Protagonist</div>
+          </div>
+          <div style="background:var(--bg2); border:1px solid var(--border); border-radius:16px; padding:1.2rem;">
+            <div class="profile-stat-label" style="font-size:0.78rem;margin-bottom:0.3rem;">Star Sign</div>
+            <div style="font-weight:600;font-size:0.95rem;">♊ Gemini</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="profile-sidebar-card">
+          <div class="profile-sidebar-title">Profile Stats</div>
+          <div class="profile-stat">
+            <span class="profile-stat-label">Profile Views</span>
+            <span class="profile-stat-value">1,247</span>
+          </div>
+          <div class="profile-stat">
+            <span class="profile-stat-label">Total Likes</span>
+            <span class="profile-stat-value">384</span>
+          </div>
+          <div class="profile-stat">
+            <span class="profile-stat-label">Matches</span>
+            <span class="profile-stat-value">47</span>
+          </div>
+          <div class="profile-stat">
+            <span class="profile-stat-label">Compatibility Avg</span>
+            <span class="profile-stat-value">82%</span>
+          </div>
+          <div class="profile-stat">
+            <span class="profile-stat-label">Response Rate</span>
+            <span class="profile-stat-value">96%</span>
+          </div>
+        </div>
+        <div class="profile-sidebar-card" style="margin-top:1rem;">
+          <div class="profile-sidebar-title">Profile Completion</div>
+          <div style="margin-bottom:1rem;">
+            <div style="display:flex; justify-content:space-between; margin-bottom:0.5rem; font-size:0.82rem;">
+              <span style="color:var(--text2);">Overall Score</span>
+              <span style="color:var(--pink); font-weight:700;">87%</span>
+            </div>
+            <div style="height:8px; background:rgba(255,255,255,0.07); border-radius:4px; overflow:hidden;">
+              <div style="width:87%; height:100%; background:linear-gradient(90deg,var(--crimson),var(--magenta)); border-radius:4px;"></div>
+            </div>
+          </div>
+          <div style="font-size:0.8rem; color:var(--text2);">💡 Add a voice note to reach 95% and get 3× more views</div>
+          <button class="btn-primary" style="width:100%; margin-top:1rem; padding:0.7rem;" onclick="showToast('Feature coming soon!','info')">Complete Profile</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== DASHBOARD PAGE ==================== -->
+<div class="page" id="page-dashboard">
+  <div class="dashboard-layout">
+    <div class="dash-sidebar">
+      <div style="padding:0 0.5rem 2rem;">
+        <div style="font-family:var(--font-display);font-size:1.3rem;font-weight:600;background:linear-gradient(135deg,#fff,var(--pink));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:0.5rem;">VELVET</div>
+        <div style="font-size:0.78rem;color:var(--text2);">Sofia's Dashboard</div>
+      </div>
+      <div class="dash-nav-item active" onclick="setDashTab(this,'overview')"><span class="dash-nav-icon">📊</span> Overview</div>
+      <div class="dash-nav-item" onclick="setDashTab(this,'analytics')"><span class="dash-nav-icon">📈</span> Analytics</div>
+      <div class="dash-nav-item" onclick="showPage('matches')"><span class="dash-nav-icon">💞</span> Matches</div>
+      <div class="dash-nav-item" onclick="showPage('chat')"><span class="dash-nav-icon">💬</span> Messages <span class="notif-badge">3</span></div>
+      <div class="dash-nav-item" onclick="showPage('profile')"><span class="dash-nav-icon">👤</span> My Profile</div>
+      <div class="dash-nav-item" onclick="showPage('explore')"><span class="dash-nav-icon">🔥</span> Explore</div>
+      <div class="dash-nav-item" onclick="showPage('plans')"><span class="dash-nav-icon">💎</span> Plans</div>
+      <div style="height:1px;background:var(--border);margin:1rem 0.5rem;"></div>
+      <div class="dash-nav-item"><span class="dash-nav-icon">⚙️</span> Settings</div>
+      <div class="dash-nav-item" onclick="showPage('landing')"><span class="dash-nav-icon">🚪</span> Sign Out</div>
+    </div>
+    <div class="dash-main">
+      <div class="dash-greeting">Good evening, <em>Sofia</em> ✨</div>
+      <div class="dash-subtext">You have 7 new likes and 3 unread messages today.</div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-card-icon">💞</div>
+          <div class="stat-card-value">47</div>
+          <div class="stat-card-label">Total Matches</div>
+          <div class="stat-card-change">↑ +5 this week</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-icon">👁</div>
+          <div class="stat-card-value">1,247</div>
+          <div class="stat-card-label">Profile Views</div>
+          <div class="stat-card-change">↑ +124 this week</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-icon">❤️</div>
+          <div class="stat-card-value">384</div>
+          <div class="stat-card-label">Likes Received</div>
+          <div class="stat-card-change">↑ +37 this week</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-icon">💬</div>
+          <div class="stat-card-value">18</div>
+          <div class="stat-card-label">Active Chats</div>
+          <div class="stat-card-change">↑ +2 today</div>
+        </div>
+      </div>
+
+      <div class="dash-row">
+        <div class="dash-card">
+          <div class="dash-card-title">Profile Completion</div>
+          <div class="progress-item">
+            <div class="progress-label"><span>Photos</span><span>100%</span></div>
+            <div class="progress-track"><div class="progress-fill" style="width:100%"></div></div>
+          </div>
+          <div class="progress-item">
+            <div class="progress-label"><span>Bio & Prompts</span><span>90%</span></div>
+            <div class="progress-track"><div class="progress-fill" style="width:90%"></div></div>
+          </div>
+          <div class="progress-item">
+            <div class="progress-label"><span>Interests</span><span>100%</span></div>
+            <div class="progress-track"><div class="progress-fill" style="width:100%"></div></div>
+          </div>
+          <div class="progress-item">
+            <div class="progress-label"><span>Lifestyle Details</span><span>75%</span></div>
+            <div class="progress-track"><div class="progress-fill" style="width:75%"></div></div>
+          </div>
+          <div class="progress-item">
+            <div class="progress-label"><span>Voice Note</span><span>0%</span></div>
+            <div class="progress-track"><div class="progress-fill" style="width:0%"></div></div>
+          </div>
+        </div>
+        <div class="dash-card">
+          <div class="dash-card-title">Recent Activity</div>
+          <div class="activity-item">
+            <div class="activity-icon">❤️</div>
+            <div>
+              <div class="activity-text">Marcus liked your profile</div>
+              <div class="activity-time">2 minutes ago</div>
+            </div>
+          </div>
+          <div class="activity-item">
+            <div class="activity-icon">💌</div>
+            <div>
+              <div class="activity-text">New message from Alejandro</div>
+              <div class="activity-time">15 minutes ago</div>
+            </div>
+          </div>
+          <div class="activity-item">
+            <div class="activity-icon">💞</div>
+            <div>
+              <div class="activity-text">You matched with Yuki!</div>
+              <div class="activity-time">1 hour ago</div>
+            </div>
+          </div>
+          <div class="activity-item">
+            <div class="activity-icon">👁</div>
+            <div>
+              <div class="activity-text">12 people viewed your profile</div>
+              <div class="activity-time">3 hours ago</div>
+            </div>
+          </div>
+          <div class="activity-item">
+            <div class="activity-icon">⭐</div>
+            <div>
+              <div class="activity-text">Isabella sent you a Super Like</div>
+              <div class="activity-time">5 hours ago</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Who liked you -->
+      <div class="dash-card" style="margin-bottom:1.5rem;">
+        <div class="dash-card-title">New Likes <span class="notif-badge">7</span></div>
+        <div style="display:flex; gap:1rem; flex-wrap:wrap; padding-top:0.5rem;">
+          <div style="text-align:center; cursor:pointer;" onclick="showPage('explore')">
+            <div style="width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--crimson),var(--pink));display:flex;align-items:center;justify-content:center;font-size:1.6rem;margin:0 auto 0.4rem;box-shadow:0 0 15px rgba(255,46,136,0.3);">🧑‍🎨</div>
+            <div style="font-size:0.75rem;font-weight:600;">Marcus</div>
+          </div>
+          <div style="text-align:center;cursor:pointer;" onclick="showPage('explore')">
+            <div style="width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--purple),var(--magenta));display:flex;align-items:center;justify-content:center;font-size:1.6rem;margin:0 auto 0.4rem;box-shadow:0 0 15px rgba(124,58,237,0.3);">👨‍💼</div>
+            <div style="font-size:0.75rem;font-weight:600;">Alejandro</div>
+          </div>
+          <div style="text-align:center;cursor:pointer;" onclick="showPage('explore')">
+            <div style="width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#1a3a1a,var(--purple));display:flex;align-items:center;justify-content:center;font-size:1.6rem;margin:0 auto 0.4rem;">🌺</div>
+            <div style="font-size:0.75rem;font-weight:600;">Yuki</div>
+          </div>
+          <div style="text-align:center;cursor:pointer;filter:blur(6px);pointer-events:none;">
+            <div style="width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:center;font-size:1.6rem;margin:0 auto 0.4rem;">❓</div>
+            <div style="font-size:0.75rem;font-weight:600;">???</div>
+          </div>
+          <div style="text-align:center;cursor:pointer;filter:blur(6px);pointer-events:none;">
+            <div style="width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:center;font-size:1.6rem;margin:0 auto 0.4rem;">❓</div>
+            <div style="font-size:0.75rem;font-weight:600;">???</div>
+          </div>
+          <div style="display:flex;align-items:center;padding:0 0.5rem;">
+            <button class="btn-primary" style="padding:0.6rem 1.2rem;font-size:0.75rem;" onclick="showPage('plans')">Unlock All 💎</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== PLANS PAGE ==================== -->
+<div class="page" id="page-plans">
+  <div class="plans-page">
+    <div class="plans-header">
+      <div class="section-label">✦ Membership</div>
+      <h1 class="section-title">Choose your <em>path</em></h1>
+      <p style="color:var(--text2); font-size:0.95rem; margin-top:0.5rem; line-height:1.8;">Upgrade your experience. Find connections faster. Your perfect match shouldn't have to wait.</p>
+    </div>
+    <div class="plans-grid">
+      <div class="plan-card">
+        <div class="plan-name">Free</div>
+        <div class="plan-price"><span class="plan-price-currency">$</span>0</div>
+        <div class="plan-period">Forever free</div>
+        <ul class="plan-features">
+          <li class="plan-feature"><span class="plan-feature-check">✓</span> 10 likes per day</li>
+          <li class="plan-feature"><span class="plan-feature-check">✓</span> Basic matching</li>
+          <li class="plan-feature"><span class="plan-feature-check">✓</span> Chat with matches</li>
+          <li class="plan-feature"><span class="plan-feature-x">✕</span> See who liked you</li>
+          <li class="plan-feature"><span class="plan-feature-x">✕</span> Unlimited likes</li>
+          <li class="plan-feature"><span class="plan-feature-x">✕</span> Compatibility insights</li>
+          <li class="plan-feature"><span class="plan-feature-x">✕</span> Profile boost</li>
+        </ul>
+        <button class="btn-outline" style="width:100%;">Current Plan</button>
+      </div>
+      <div class="plan-card featured">
+        <div class="plan-badge">Most Popular</div>
+        <div class="plan-name">Velvet Gold</div>
+        <div class="plan-price"><span class="plan-price-currency">$</span>29</div>
+        <div class="plan-period">per month · billed monthly</div>
+        <ul class="plan-features">
+          <li class="plan-feature"><span class="plan-feature-check">✓</span> Unlimited likes</li>
+          <li class="plan-feature"><span class="plan-feature-check">✓</span> See who liked you</li>
+          <li class="plan-feature"><span class="plan-feature-check">✓</span> Advanced filters</li>
+          <li class="plan-feature"><span class="plan-feature-check">✓</span> Full compatibility data</li>
+          <li class="plan-feature"><span class="plan-feature-check">✓</span> 1 Profile Boost/month</li>
+          <li class="plan-feature"><span class="plan-feature-check">✓</span> Read receipts</li>
+          <li class="plan-feature"><span class="plan-feature-x">✕</span> Priority matching</li>
+        </ul>
+        <button class="btn-primary" style="width:100%;" onclick="showToast('Redirecting to checkout…','info')">Get Velvet Gold</button>
+      </div>
+      <div class="plan-card">
+        <div class="plan-name">Velvet Black</div>
+        <div class="plan-price"><span class="plan-price-currency">$</span>79</div>
+        <div class="plan-period">per month · all-inclusive</div>
+        <ul class="plan-features">
+          <li class="plan-feature"><span class="plan-feature-check">✓</span> Everything in Gold</li>
+          <li class="plan-feature"><span class="plan-feature-check">✓</span> Priority matching AI</li>
+          <li class="plan-feature"><span class="plan-feature-check">✓</span> VIP profile placement</li>
+          <li class="plan-feature"><span class="plan-feature-check">✓</span> Unlimited boosts</li>
+          <li class="plan-feature"><span class="plan-feature-check">✓</span> Concierge support</li>
+          <li class="plan-feature"><span class="plan-feature-check">✓</span> Exclusive events</li>
+          <li class="plan-feature"><span class="plan-feature-check">✓</span> Personal matchmaker</li>
+        </ul>
+        <button class="btn-primary" style="width:100%;background:linear-gradient(135deg,#333,#111);" onclick="showToast('Velvet Black — a concierge will reach out shortly.','success')">Request Access</button>
+      </div>
+    </div>
+    <div style="text-align:center; margin-top:3rem; color:var(--text2); font-size:0.83rem; line-height:1.8;">
+      🔒 Secured by Stripe · Cancel anytime · 7-day money-back guarantee
+    </div>
+  </div>
+</div>
+
+<!-- ==================== 404 PAGE ==================== -->
+<div class="page" id="page-404">
+  <div class="page-404">
+    <div class="num-404">404</div>
+    <h2 style="font-family:var(--font-sans);font-size:1.5rem;font-weight:600;margin-bottom:0.75rem;">This Page Doesn't Exist</h2>
+    <p style="color:var(--text2); max-width:360px; line-height:1.8; margin-bottom:2.5rem;">But somewhere out there, your perfect match does. Let's get you back on track.</p>
+    <button class="btn-primary" onclick="showPage('landing')">Return Home</button>
+  </div>
+</div>
+
+<script>
+/* ===================== DATA ===================== */
+const profiles = [
+  { name: 'Sofia', age: 28, loc: 'Barcelona', emoji: '🌸', compat: 87, tags: ['Designer','Traveler','Bookworm'], bg: 'linear-gradient(135deg,#1a0020,#3d0035,#1a001a)' },
+  { name: 'Isabella', age: 27, loc: 'Milan', emoji: '💃', compat: 91, tags: ['Model','Artist','Foodie'], bg: 'linear-gradient(135deg,#200010,#400020,#200030)' },
+  { name: 'Yuki', age: 25, loc: 'Tokyo', emoji: '🌺', compat: 78, tags: ['Musician','Gamer','Chef'], bg: 'linear-gradient(135deg,#001a20,#002030,#001a35)' },
+  { name: 'Marcus', age: 31, loc: 'Paris', emoji: '🧑‍🎨', compat: 83, tags: ['Architect','Photographer','Cyclist'], bg: 'linear-gradient(135deg,#0a1a00,#1a2a00,#0a1a20)' },
+  { name: 'Aria', age: 29, loc: 'London', emoji: '💫', compat: 95, tags: ['Writer','Yogi','Wanderer'], bg: 'linear-gradient(135deg,#00101a,#001a20,#00203a)' },
+  { name: 'Alejandro', age: 33, loc: 'NYC', emoji: '👨‍💼', compat: 72, tags: ['Filmmaker','Chef','Runner'], bg: 'linear-gradient(135deg,#1a1000,#2a1a00,#1a0010)' },
+];
+
+const matchPeople = [
+  { name: 'Isabella', emoji: '💃', preview: 'Your smile is…', time: '2m', online: true, unread: true },
+  { name: 'Aria', emoji: '💫', preview: 'I loved that place!', time: '15m', online: true, unread: true },
+  { name: 'Yuki', emoji: '🌺', preview: 'Can\'t wait 😊', time: '1h', online: false, unread: false },
+  { name: 'Marcus', emoji: '🧑‍🎨', preview: 'Let\'s meet up soon', time: '3h', online: false, unread: true },
+  { name: 'Elena', emoji: '🌹', preview: 'Haha same!', time: 'Yesterday', online: true, unread: false },
+  { name: 'Camille', emoji: '🎭', preview: 'That\'s so interesting', time: '2d', online: false, unread: false },
+];
+
+const conversations = {
+  'Isabella': [
+    { sent: false, text: 'Hey! I saw your profile and had to say hi 😊', time: '3:12 PM' },
+    { sent: true, text: 'Hi Isabella! I love that you mentioned architecture in your bio. Do you have a favourite building?', time: '3:15 PM' },
+    { sent: false, text: 'Oh definitely the Sagrada Família! Have you been?', time: '3:18 PM' },
+    { sent: true, text: 'Yes! I studied there for a semester. The light inside is surreal.', time: '3:20 PM' },
+    { sent: false, text: 'That\'s incredible… I\'ve been dreaming of Barcelona. Maybe you could show me around? 🌹', time: '3:22 PM' },
+    { sent: true, text: 'I would love that. Coffee on Las Ramblas?', time: '3:25 PM' },
+    { sent: false, text: '…', time: '3:26 PM', typing: true },
+  ],
+  'Aria': [
+    { sent: false, text: 'Your photography is absolutely stunning!', time: '1:00 PM' },
+    { sent: true, text: 'Thank you Aria, that means a lot coming from a writer 💫', time: '1:05 PM' },
+    { sent: false, text: 'I loved that place!', time: '1:08 PM' },
+  ],
+};
+
+/* ===================== STATE ===================== */
+let currentProfileIdx = 0;
+let likeCount = 0, passCount = 0, matchCountNum = 0;
+let currentChat = 'Isabella';
+const matchThreshold = [2, 4]; // trigger match on these like counts (0-indexed)
+
+/* ===================== NAVIGATION ===================== */
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const pg = document.getElementById('page-' + name);
+  if (pg) {
+    pg.classList.add('active');
+    window.scrollTo(0, 0);
+  }
+  if (name === 'explore') renderSwipeCards();
+  if (name === 'matches') renderMatches();
+  if (name === 'chat') renderChat();
+}
+
+/* ===================== PARTICLES ===================== */
+(function spawnParticles() {
+  const container = document.getElementById('particles');
+  const colors = ['rgba(255,46,136,0.5)','rgba(217,70,239,0.4)','rgba(124,58,237,0.4)','rgba(255,23,68,0.4)','rgba(255,77,109,0.3)'];
+  for (let i = 0; i < 30; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const size = Math.random() * 4 + 2;
+    p.style.cssText = `
+      width:${size}px; height:${size}px;
+      left:${Math.random()*100}%;
+      background:${colors[Math.floor(Math.random()*colors.length)]};
+      animation-duration:${Math.random()*15+10}s;
+      animation-delay:${Math.random()*15}s;
+      box-shadow:0 0 ${size*3}px ${colors[Math.floor(Math.random()*colors.length)]};
+    `;
+    container.appendChild(p);
+  }
+})();
+
+/* ===================== SWIPE CARDS ===================== */
+function renderSwipeCards() {
+  const arena = document.getElementById('swipeArena');
+  arena.innerHTML = '';
+  const visible = [0, 1, 2].map(i => profiles[(currentProfileIdx + i) % profiles.length]);
+  visible.forEach((p, i) => {
+    const card = document.createElement('div');
+    card.className = 'swipe-card';
+    card.id = i === 0 ? 'topCard' : '';
+    card.innerHTML = `
+      <div class="swipe-card-bg" style="background:${p.bg};">${p.emoji}</div>
+      <div class="swipe-indicator like" id="likeInd">LIKE</div>
+      <div class="swipe-indicator nope" id="nopeInd">NOPE</div>
+      <div class="swipe-card-info">
+        <div class="compat-bar">
+          <span class="compat-label">Match</span>
+          <div class="compat-track"><div class="compat-fill" style="width:${p.compat}%"></div></div>
+          <span class="compat-pct">${p.compat}%</span>
+        </div>
+        <div class="swipe-name">${p.name}, ${p.age}</div>
+        <div class="swipe-age-loc">📍 ${p.loc}</div>
+        <div class="swipe-tags">${p.tags.map(t=>`<span class="swipe-tag">${t}</span>`).join('')}</div>
+      </div>
+    `;
+    if (i === 0) {
+      card.style.cursor = 'grab';
+      setupDrag(card);
+    }
+    arena.appendChild(card);
+  });
+  updateCompat();
+}
+
+function updateCompat() {
+  const p = profiles[currentProfileIdx % profiles.length];
+  document.getElementById('compatFill').style.width = p.compat + '%';
+  document.getElementById('compatPct').textContent = p.compat + '%';
+}
+
+function setupDrag(card) {
+  let startX, startY, isDragging = false;
+  card.addEventListener('mousedown', e => { isDragging = true; startX = e.clientX; startY = e.clientY; card.style.transition = 'none'; card.style.cursor = 'grabbing'; });
+  document.addEventListener('mousemove', e => {
+    if (!isDragging) return;
+    const dx = e.clientX - startX, dy = e.clientY - startY;
+    const rot = dx * 0.08;
+    card.style.transform = `translate(${dx}px, ${dy}px) rotate(${rot}deg)`;
+    const likeInd = card.querySelector('.swipe-indicator.like');
+    const nopeInd = card.querySelector('.swipe-indicator.nope');
+    if (likeInd) likeInd.style.opacity = dx > 30 ? Math.min((dx-30)/80, 1) : 0;
+    if (nopeInd) nopeInd.style.opacity = dx < -30 ? Math.min((-dx-30)/80, 1) : 0;
+  });
+  document.addEventListener('mouseup', e => {
+    if (!isDragging) return;
+    isDragging = false;
+    card.style.cursor = 'grab';
+    const dx = e.clientX - startX;
+    card.style.transition = 'transform 0.3s ease';
+    if (dx > 80) swipe('right');
+    else if (dx < -80) swipe('left');
+    else card.style.transform = '';
+  });
+  // Touch
+  card.addEventListener('touchstart', e => { isDragging = true; startX = e.touches[0].clientX; startY = e.touches[0].clientY; card.style.transition = 'none'; });
+  card.addEventListener('touchmove', e => {
+    if (!isDragging) return;
+    const dx = e.touches[0].clientX - startX, dy = e.touches[0].clientY - startY;
+    card.style.transform = `translate(${dx}px, ${dy}px) rotate(${dx*0.08}deg)`;
+  });
+  card.addEventListener('touchend', e => {
+    if (!isDragging) return;
+    isDragging = false;
+    const dx = e.changedTouches[0].clientX - startX;
+    card.style.transition = 'transform 0.3s ease';
+    if (dx > 60) swipe('right');
+    else if (dx < -60) swipe('left');
+    else card.style.transform = '';
+  });
+}
+
+function swipe(dir) {
+  const card = document.querySelector('#swipeArena .swipe-card:first-child') || document.getElementById('topCard');
+  if (!card) return;
+  const profile = profiles[currentProfileIdx % profiles.length];
+  card.style.transition = 'transform 0.45s ease, opacity 0.45s ease';
+  card.style.transform = dir === 'right' ? 'translate(150%, -20px) rotate(25deg)' : 'translate(-150%, -20px) rotate(-25deg)';
+  card.style.opacity = '0';
+  if (dir === 'right') {
+    likeCount++;
+    document.getElementById('likeCount').textContent = likeCount;
+    showToast(`❤️ You liked ${profile.name}!`, 'success');
+    // trigger match sometimes
+    if (likeCount === 1 || likeCount === 3) {
+      matchCountNum++;
+      document.getElementById('matchCount').textContent = matchCountNum;
+      setTimeout(() => showMatchModal(profile), 600);
+    }
+  } else {
+    passCount++;
+    document.getElementById('passCount').textContent = passCount;
+  }
+  setTimeout(() => {
+    currentProfileIdx++;
+    renderSwipeCards();
+  }, 400);
+}
+
+/* ===================== MATCH MODAL ===================== */
+function showMatchModal(profile) {
+  document.getElementById('matchModalName').textContent = profile.name;
+  document.getElementById('matchModalAvatar').textContent = profile.emoji;
+  document.getElementById('matchModal').classList.add('visible');
+}
+function closeMatchModal(e) {
+  if (!e || e.target === document.getElementById('matchModal')) {
+    document.getElementById('matchModal').classList.remove('visible');
+  }
+}
+
+/* ===================== MATCHES PAGE ===================== */
+function renderMatches() {
+  const mutual = document.getElementById('mutualList');
+  const newM = document.getElementById('newMatchList');
+  const conv = document.getElementById('convList');
+  if (!mutual) return;
+
+  const mutualData = profiles.slice(0, 4);
+  mutual.innerHTML = mutualData.map(p => `
+    <div class="match-item" onclick="openChat('${p.name}','${p.emoji}')">
+      <div class="match-avatar">${p.emoji}<div class="match-online" style="background:${Math.random()>0.4?'#00E676':'#666'}"></div></div>
+      <div style="flex:1;min-width:0;">
+        <div class="match-name">${p.name}, ${p.age}</div>
+        <div class="match-preview">${p.loc}</div>
+      </div>
+      <div class="match-time">♥ ${p.compat}%</div>
+    </div>
+  `).join('');
+
+  const newData = [
+    {name:'Elena',emoji:'🌹',age:26,loc:'Madrid'},
+    {name:'Camille',emoji:'🎭',age:30,loc:'Lyon'},
+    {name:'Nadia',emoji:'🌙',age:27,loc:'Dubai'},
+    {name:'Zara',emoji:'⚡',age:29,loc:'Berlin'},
+  ];
+  newM.innerHTML = newData.map(p => `
+    <div class="match-item" onclick="openChat('${p.name}','${p.emoji}')">
+      <div class="match-avatar">${p.emoji}</div>
+      <div style="flex:1;min-width:0;">
+        <div class="match-name">${p.name}, ${p.age}</div>
+        <div class="match-preview">${p.loc}</div>
+      </div>
+      <div class="match-time">New</div>
+    </div>
+  `).join('');
+
+  conv.innerHTML = matchPeople.map(p => `
+    <div class="match-item ${p.unread?'active':''}" onclick="openChat('${p.name}','${p.emoji}')">
+      <div class="match-avatar">${p.emoji}${p.online?`<div class="match-online"></div>`:''}</div>
+      <div style="flex:1;min-width:0;">
+        <div class="match-name">${p.name}</div>
+        <div class="match-preview">${p.preview}</div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:0.3rem;">
+        <div class="match-time">${p.time}</div>
+        ${p.unread?`<div class="match-unread"></div>`:''}
+      </div>
+    </div>
+  `).join('');
+}
+
+/* ===================== CHAT ===================== */
+function openChat(name, emoji) {
+  currentChat = name;
+  showPage('chat');
+  document.getElementById('chatHeaderName').textContent = name;
+  document.getElementById('chatHeaderAvatar').textContent = emoji;
+}
+
+function renderChat() {
+  // sidebar
+  const chatList = document.getElementById('chatList');
+  if (chatList) {
+    chatList.innerHTML = matchPeople.map((p,i) => `
+      <div class="chat-item ${p.name===currentChat?'active':''}" onclick="openChat('${p.name}','${p.emoji}')">
+        <div class="chat-item-avatar">${p.emoji}${p.online?`<div class="chat-item-online"></div>`:''}</div>
+        <div style="flex:1;min-width:0;">
+          <div style="font-family:var(--font-sans);font-size:0.87rem;font-weight:${p.unread?700:500};">${p.name}</div>
+          <div style="font-size:0.77rem;color:var(--text2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${p.preview}</div>
+        </div>
+        <div style="font-size:0.68rem;color:var(--text2);">${p.time}</div>
+      </div>
+    `).join('');
+  }
+  // messages
+  const msgs = document.getElementById('chatMessages');
+  if (!msgs) return;
+  const conv = conversations[currentChat] || [
+    { sent: false, text: 'Hey there! 😊', time: '2:00 PM' },
+    { sent: true, text: 'Hi! How are you doing?', time: '2:05 PM' },
+  ];
+  msgs.innerHTML = conv.map(m => {
+    if (m.typing) return `
+      <div class="typing-indicator">
+        <div class="typing-dot"></div>
+        <div class="typing-dot"></div>
+        <div class="typing-dot"></div>
+      </div>
+    `;
+    return `
+      <div style="display:flex;flex-direction:column;align-items:${m.sent?'flex-end':'flex-start'};">
+        <div class="msg-bubble ${m.sent?'msg-sent':'msg-received'}">${m.text}</div>
+        <div class="msg-time">${m.time}</div>
+      </div>
+    `;
+  }).join('');
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function sendMessage() {
+  const input = document.getElementById('chatInputField');
+  const text = input.value.trim();
+  if (!text) return;
+  if (!conversations[currentChat]) conversations[currentChat] = [];
+  const now = new Date();
+  const time = now.getHours().toString().padStart(2,'0') + ':' + now.getMinutes().toString().padStart(2,'0');
+  conversations[currentChat].push({ sent: true, text, time });
+  input.value = '';
+  renderChat();
+  // simulate reply
+  setTimeout(() => {
+    const replies = [
+      "That's so interesting! Tell me more 😊",
+      "Haha, I was just thinking the same thing!",
+      "You're making me smile over here 💕",
+      "Oh wow, really? That's amazing.",
+      "I'd love to hear more about that…",
+    ];
+    const reply = replies[Math.floor(Math.random()*replies.length)];
+    const replyTime = new Date();
+    conversations[currentChat].push({ sent: false, text: reply, time: replyTime.getHours().toString().padStart(2,'0')+':'+replyTime.getMinutes().toString().padStart(2,'0') });
+    renderChat();
+  }, 1200 + Math.random() * 1000);
+}
+
+/* ===================== FILTER TAGS ===================== */
+document.querySelectorAll('.filter-tag').forEach(tag => {
+  tag.addEventListener('click', function() { this.classList.toggle('active'); });
+});
+
+/* ===================== AUTH ===================== */
+function handleLogin() {
+  showToast('Welcome back to Velvet ✨', 'success');
+  setTimeout(() => showPage('dashboard'), 800);
+}
+function handleRegister() {
+  showToast('Profile created! Welcome to Velvet 🌹', 'success');
+  setTimeout(() => showPage('dashboard'), 800);
+}
+
+/* ===================== TOAST ===================== */
+function showToast(msg, type='info') {
+  const container = document.getElementById('toastContainer');
+  const icons = { success:'✓', error:'✕', info:'✦' };
+  const toast = document.createElement('div');
+  toast.className = `toast toast-${type}`;
+  toast.innerHTML = `<span>${icons[type]||'✦'}</span><span>${msg}</span>`;
+  container.appendChild(toast);
+  setTimeout(() => {
+    toast.style.animation = 'toastIn 0.3s ease reverse both';
+    setTimeout(() => toast.remove(), 300);
+  }, 3500);
+}
+
+/* ===================== DASHBOARD TAB ===================== */
+function setDashTab(el, tab) {
+  document.querySelectorAll('.dash-nav-item').forEach(i => i.classList.remove('active'));
+  el.classList.add('active');
+}
+
+/* ===================== INIT ===================== */
+renderSwipeCards();
+
+// Animate filter tags on hover
+document.addEventListener('DOMContentLoaded', () => {
+  renderSwipeCards();
+  renderMatches();
+  renderChat();
+});
+</script>
+</body>
+</html>
